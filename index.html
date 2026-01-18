@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OutWise</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div>
+                    <h1>OutWise</h1>
+                    <p>Should I Go Out?</p>
+                </div>
+                <div class="time-display">
+                    <div id="current-time" class="current-time">--:--</div>
+                    <div id="time-phase" class="time-phase">--</div>
+                </div>
+            </div>
+        </header>
+        
+        <main>
+            <div class="purpose-selector" id="purpose-selector">
+                <button class="purpose-btn active" data-purpose="errand">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Errand</span>
+                </button>
+                <button class="purpose-btn" data-purpose="work">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Work</span>
+                </button>
+                <button class="purpose-btn" data-purpose="travel">
+                    <i class="fas fa-plane"></i>
+                    <span>Travel</span>
+                </button>
+                <button class="purpose-btn" data-purpose="walk">
+                    <i class="fas fa-walking"></i>
+                    <span>Walk</span>
+                </button>
+                <button class="purpose-btn" data-purpose="ride">
+                    <i class="fas fa-bicycle"></i>
+                    <span>Ride</span>
+                </button>
+                <button class="purpose-btn" data-purpose="exercise">
+                    <i class="fas fa-dumbbell"></i>
+                    <span>Exercise</span>
+                </button>
+                <button class="purpose-btn" data-purpose="school">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>School</span>
+                </button>
+                <button class="purpose-btn" data-purpose="outing">
+                    <i class="fas fa-umbrella-beach"></i>
+                    <span>Outing</span>
+                </button>
+                <button class="purpose-btn" data-purpose="sports">
+                    <i class="fas fa-futbol"></i>
+                    <span>Sports</span>
+                </button>
+            </div>
+            
+            <div class="verdict-container">
+                <div id="verdict-icon" class="verdict-icon">🌤️</div>
+                <h2 id="verdict-text">Checking weather...</h2>
+                <p id="explanation" class="explanation">Fetching your location and weather data...</p>
+                <div id="weather-tips"></div>
+            </div>
+            
+            <!-- Hidden icons for verdict states -->
+            <div id="verdict-icons" style="display: none;">
+                <i id="icon-sun" class="fas fa-sun"  style="color: rgb(225, 225, 7);"></i>
+                <i id="icon-moon" class="fas fa-moon" style="color: rgb(172, 172, 45);"></i>
+                <i id="icon-rain" class="fas fa-cloud-showers-heavy"></i>
+                <i id="icon-hot" class="fas fa-temperature-high"></i>
+                <i id="icon-storm" class="fas fa-bolt"></i>
+                <i id="icon-loading" class="fas fa-spinner fa-spin"></i>
+                <i id="icon-error" class="fas fa-exclamation-triangle"></i>
+                <i id="icon-cold" class="fas fa-temperature-low"></i>
+                <i id="icon-wind" class="fas fa-wind"></i>
+                <i id="icon-humidity" class="fas fa-tint"></i>
+                <i id="icon-uv" class="fas fa-sun"></i>
+                <i id="icon-umbrella" class="fas fa-umbrella"></i>
+                <i id="icon-umbrella-beach" class="fas fa-umbrella-beach"></i>
+                <i id="sunrise" class="fas fa-sunrise"></i>
+                <i id="sunset" class="fas fa-sunset"></i>
+            </div>
+            
+            <div class="location-input" id="location-input" style="display: none;">
+                <input type="text" id="city-input" placeholder="Enter city name">
+                <button id="submit-location">Check</button>
+            </div>
+            
+            <div class="weather-details">
+                <div class="weather-item">
+                    <div class="weather-icon">
+                        <i class="fas fa-thermometer-half"></i>
+                        <span>Temp</span>
+                    </div>
+                    <span id="temperature">--°C</span>
+                </div>
+                <div class="weather-item">
+                    <div class="weather-icon">
+                        <i class="fas fa-cloud-rain"></i>
+                        <span>Rain</span>
+                    </div>
+                    <span id="rain-probability">--%</span>
+                </div>
+                <div class="weather-item">
+                    <div class="weather-icon">
+                        <i class="fas fa-sun"></i>
+                        <span>UV Index</span>
+                    </div>
+                    <span id="uv-index">--</span>
+                </div>
+                <div class="weather-item">
+                    <div class="weather-icon">
+                        <i class="fas fa-wind"></i>
+                        <span>Wind</span>
+                    </div>
+                    <span id="wind-speed">-- km/h</span>
+                </div>
+                <div class="weather-item">
+                    <div class="weather-icon">
+                        <i class="fas fa-tint"></i>
+                        <span>Humidity</span>
+                    </div>
+                    <span id="humidity">--%</span>
+                </div>
+            </div>
+            
+            <button id="check-again" class="btn">Check Again</button>
+        </main>
+        
+        <footer>
+            <button id="donate-btn" class="donate-btn">
+                <i class="fas fa-mug-hot"></i> Make some support
+            </button>
+        </footer>
+
+        <!-- GCash Donation Modal -->
+        <div id="gcash-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <h3>Support via gcash qr</h3>
+                <div class="qr-container">
+                    <img src="assets/gcash.png" alt="GCash QR Code" class="qr-code">
+                    <p>Scan the QR code to send your support</p>
+                </div>
+                <div>
+                    <p>developed by: <a href="https://elie-dev.free.nf/portfolio" target="_blank">Elie-Dev</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script/script.js"></script>
+    <script src="script/weather.js"></script>
+    <script src="script/verdict.js"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-60ML823FKB"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-60ML823FKB');
+    </script>
+</body>
+</html>
